@@ -1,61 +1,69 @@
-# DeveloperOS
+# 🚀 DeveloperOS
 
-DeveloperOS is an AI-powered productivity platform built specifically for software developers.
+DeveloperOS is an AI-powered productivity workspace built specifically for developers.
 
-The goal is to unify note-taking, code snippets, AI assistance, and developer knowledge management into a single intelligent workspace.
+The goal is to bring notes, code snippets, projects, tasks, AI chats, and bookmarks into a single workspace to reduce context switching and improve productivity.
 
-> This project is currently under active development.
+> 🚧 Currently under active development.
+
+---
+
+## Features
+
+### ✅ Completed
+
+- Responsive dashboard
+- Sidebar & navigation
+- Stats overview
+- Recent Activity
+- Projects Overview
+- Upcoming Tasks
+- Continue section
+- Productivity Streak
+- Empty states
+- Dark mode
+
+### 🚧 In Progress
+
+- Notes module
+
+### 📅 Planned
+
+- Snippets
+- Projects
+- AI Assistant
+- Authentication
+- Backend integration
 
 ---
 
 ## Tech Stack
 
-### Frontend
-- Next.js (App Router)
+- Next.js
 - React
 - TypeScript
 - Tailwind CSS
 - shadcn/ui
-
-### Backend
-- FastAPI
-- SQLAlchemy
-- PostgreSQL
-
-### AI
-- OpenAI-compatible APIs
-- Streaming Responses
-- Structured Outputs
+- Lucide React
 
 ---
 
-## Planned Features
+## Getting Started
 
-- Authentication
-- Dashboard
-- Notes
-- Markdown Editor
-- Snippet Vault
-- AI Assistant
-- Global Search
-- User Profile
-- Settings
-
-Future versions:
-- PDF Chat
-- Flashcards
-- RAG
-- Semantic Search
-- GitHub Integration
-- Learning Analytics
-- Team Collaboration
+```bash
+npm install
+npm run dev
+```
 
 ---
 
-## Project Status
+## Roadmap
 
-Current Phase:
-- ✅ Repository initialized
-- ✅ Frontend setup
-- ✅ Backend setup
-- 🚧 Architecture & database design in progress
+- [x] Dashboard
+- [ ] Notes
+- [ ] Snippets
+- [ ] Projects
+- [ ] AI Assistant
+- [ ] Backend
+
+---
