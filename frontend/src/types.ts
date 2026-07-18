@@ -81,3 +81,18 @@ export type StreakDay = {
 export type StreakData = {
   days: StreakDay[];
 };
+
+export type NoteTag = {
+  id: string;
+  name: string;
+  category: "frontend" | "backend" | "database" | "devops" | "ai";
+};
+
+export type NoteData = {
+  id: string;
+  title: string;
+  preview: string;
+  tags: NoteTag[];
+  pinned: boolean;
+  updatedAt: string;
+};

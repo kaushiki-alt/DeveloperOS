@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { LucideIcon } from "lucide-react";
+import { Button } from "../ui/button";
 
 export const typeTheme = {
     note: {
@@ -43,6 +44,8 @@ const EmptyState = ({
     type,
     title,
     description,
+    actionText,
+    onAction
 }: EmptyStateProps) => {
     const Icon = icon;
 
@@ -62,6 +65,12 @@ const EmptyState = ({
             <p className="mt-2 max-w-xs text-sm text-muted-foreground">
                 {description}
             </p>
+
+            {actionText &&                 
+            <Button className="rounded-md flex-1 w-full md:w-auto py-2 md:px-3 md:py-5 text-md font-medium shadow-lg shadow-primary/10 md:flex-none mt-2" onClick={onAction}>
+                    {actionText}
+                </Button>
+}
         </div>
     );
 };
