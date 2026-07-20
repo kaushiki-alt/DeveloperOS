@@ -9,9 +9,10 @@ import { useRouter } from 'next/navigation';
 type NotesGridProps = {
   notes: NoteData[];
   view: "grid" | "list";
+  onDelete: (id: string) => void;
 };
 
-const NotesGrid = ({ notes, view }: NotesGridProps) => {
+const NotesGrid = ({ notes, view, onDelete }: NotesGridProps) => {
   const router = useRouter();
   if (notes.length === 0) {
     return <EmptyState
@@ -31,7 +32,7 @@ const NotesGrid = ({ notes, view }: NotesGridProps) => {
           : "flex flex-col gap-3"
       )} >
         {notes.map((note) => {
-          return <NotesCard key={note.id} note={note} />
+          return <NotesCard key={note.id} note={note} onClick={() => router.push(`/notes/${note.id}`)} onDelete={onDelete} />
         })}
       </div>
 

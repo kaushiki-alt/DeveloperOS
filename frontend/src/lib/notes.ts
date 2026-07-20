@@ -1,4 +1,4 @@
-import { NoteData } from "@/types";
+import { NoteData, ToolbarItem } from "@/types";
 
 export const noteFilterOptions = [
   "All Notes",
@@ -26,7 +26,8 @@ export const noteTagStyles = {
 
 
 
-export const notesData: NoteData[] = [
+export const notesData: NoteData[] = 
+[
   {
     id: "1",
     title: "React Server Components",
@@ -228,4 +229,102 @@ export const notesData: NoteData[] = [
     ],
   },
 
+];
+
+import {
+  Bold,
+  Code,
+  Heading1,
+  Heading2,
+  Italic,
+  Link2,
+  List,
+  ListOrdered,
+  Quote,
+  Strikethrough,
+  LucideIcon,
+} from "lucide-react";
+
+
+
+export const toolbarItems: ToolbarItem[] = [
+  // Headings
+  {
+    id: "heading-1",
+    icon: Heading1,
+    label: "Heading 1",
+    value: "heading1",
+    group: "heading",
+  },
+  {
+    id: "heading-2",
+    icon: Heading2,
+    label: "Heading 2",
+    value: "heading2",
+    group: "heading",
+  },
+
+  // Text
+  {
+    id: "bold",
+    icon: Bold,
+    label: "Bold",
+    value: "bold",
+    group: "text",
+  },
+  {
+    id: "italic",
+    icon: Italic,
+    label: "Italic",
+    value: "italic",
+    group: "text",
+  },
+  {
+    id: "strike",
+    icon: Strikethrough,
+    label: "Strikethrough",
+    value: "strike",
+    group: "text",
+  },
+
+  // Code
+  {
+    id: "code",
+    icon: Code,
+    label: "Inline Code",
+    value: "code",
+    group: "code",
+  },
+
+  // Insert
+  {
+    id: "link",
+    icon: Link2,
+    label: "Link",
+    value: "link",
+    group: "insert",
+  },
+  {
+    id: "quote",
+    icon: Quote,
+    label: "Quote",
+    value: "quote",
+    group: "insert",
+  },
+
+  // Lists
+  {
+    id: "bullet-list",
+    icon: List,
+    label: "Bullet List",
+    value: "bulletList",
+    group: "list",
+  },
+  {
+    id: "ordered-list",
+    icon: ListOrdered,
+    label: "Numbered List",
+    value: "orderedList",
+    group: "list",
+  },
 ];

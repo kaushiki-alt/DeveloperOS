@@ -96,3 +96,13 @@ export type NoteData = {
   pinned: boolean;
   updatedAt: string;
 };
+
+export type SaveStatus = "saved" | "saving" | "unsaved" | "error";
+
+export type ToolbarItem = {
+  id: string;
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  group: "heading" | "text" | "code" | "insert" | "list";
+};

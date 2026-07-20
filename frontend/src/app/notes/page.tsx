@@ -15,13 +15,13 @@ import {
 } from "@/components/ui/pagination"
 
 const NotesPage = () => {
+  const [notes, setNotes] = useState(notesData);
   const [view, setView] = useState<"grid" | "list">("grid");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All Notes");
   const [sort, setSort] = useState("Newest");
   const [currentPage, setCurrentPage] = useState(1);
 
-  const notes = notesData
   const totalNotes = notes.length
   const NOTES_PER_PAGE = 8;
   const TOTAL_PAGES = Math.ceil(totalNotes / NOTES_PER_PAGE)
@@ -44,13 +44,16 @@ const NotesPage = () => {
     setCurrentPage((page) => page - 1)
   }
 
+  const handleDelete = (id: string) => {
+    setNotes(prev => prev.filter(note => note.id !== id));
+  }
 
   return (
     <div className='flex flex-col gap-6'>
 
       <NotesHeader />
       <NotesToolbar view={view} onViewChange={setView} search={search} onSearchChange={setSearch} filter={filter} onFilterChange={setFilter} sort={sort} onSortChange={setSort} />
-      <NotesGrid notes={visibleNotes} view={view} />
+      <NotesGrid notes={visibleNotes} view={view} onDelete={handleDelete} />
 
       {TOTAL_PAGES > 1 &&
         <Pagination>

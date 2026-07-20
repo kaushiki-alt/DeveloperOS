@@ -6,16 +6,26 @@ import { cn } from '@/lib/utils'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu'
 import { NoteData } from '@/types'
 import { noteTagStyles } from '@/lib/notes'
+import { useRouter } from 'next/navigation'
 
-const NotesCard = ({ note }: { note: NoteData }) => {
+type NotesCardProps = {
+    note: NoteData;
+    onClick: () => void;
+    onDelete: (id: string) => void;
+};
+
+const NotesCard = ({ note, onClick, onDelete }: NotesCardProps) => {
+    const router = useRouter()
     const { title, preview, tags, updatedAt } = note;
     const [isPinned, setIsPinned] = useState(false)
 
-
     return (
-        <div className='bg-card border border-border p-4 rounded-md flex flex-col hover:bg-muted hover:translate-x-1 transition-all duration-200'>
+        <div className='bg-card border border-border p-4 rounded-md flex flex-col hover:bg-muted hover:translate-x-1 transition-all duration-200' onClick={onClick}>
             <div className="top text-right">
-                <Button variant='ghost' size='icon' onClick={() => setIsPinned(!isPinned)}>
+                <Button variant='ghost' size='icon' onClick={(e) => {
+                    e.stopPropagation();
+                    setIsPinned(!isPinned)
+                }}>
                     <Bookmark
                         className={cn(
                             "size-4 transition-colors",
@@ -26,7 +36,9 @@ const NotesCard = ({ note }: { note: NoteData }) => {
                     />
                 </Button>
                 <DropdownMenu>
-                    <DropdownMenuTrigger render={<Button variant="ghost" size="icon">
+                    <DropdownMenuTrigger render={<Button variant="ghost" size="icon" onClick={(e) => {
+                        e.stopPropagation();
+                    }}>
                         <MoreVertical className="size-4" />
                     </Button>}>
 
@@ -38,7 +50,7 @@ const NotesCard = ({ note }: { note: NoteData }) => {
                             Open
                         </DropdownMenuItem>
 
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => router.push(`/notes/${note.id}`)}>
                             <Pencil className="mr-2 size-4" />
                             Rename
                         </DropdownMenuItem>
@@ -55,7 +67,10 @@ const NotesCard = ({ note }: { note: NoteData }) => {
 
                         <DropdownMenuSeparator />
 
-                        <DropdownMenuItem className="text-red-500 focus:text-red-500">
+                        <DropdownMenuItem className="text-red-500 focus:text-red-500" onClick={(e) => {
+                            e.stopPropagation();
+                            onDelete(note.id);
+                        }}>
                             <Trash2 className="mr-2 size-4" />
                             Delete
                         </DropdownMenuItem>
@@ -88,3 +103,4 @@ const NotesCard = ({ note }: { note: NoteData }) => {
 }
 
 export default NotesCard
+// TODO: Adjust pagination after deleting the last note on a page.
